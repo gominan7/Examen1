@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#eef1f7",
+                      "tertiary-container": "#008939",
+                      "secondary-fixed": "#d6e3ff",
+                      "on-primary-fixed": "#001a41",
+                      "on-primary-container": "#ffffff",
+                      "on-primary-fixed-variant": "#004493",
+                      "surface-tint": "#005bc0",
+                      "on-tertiary-fixed": "#002108",
+                      "background": "#f7f9ff",
+                      "surface-container-high": "#e5e8ee",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#345382",
+                      "surface-variant": "#dfe3e8",
+                      "surface": "#f7f9ff",
+                      "primary-container": "#1a73e8",
+                      "on-secondary-fixed-variant": "#274775",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d7dae0",
+                      "secondary": "#405f8f",
+                      "on-surface": "#181c20",
+                      "on-secondary-fixed": "#001b3c",
+                      "on-tertiary-container": "#ffffff",
+                      "on-background": "#181c20",
+                      "secondary-fixed-dim": "#a9c8fe",
+                      "on-surface-variant": "#414754",
+                      "inverse-primary": "#adc7ff",
+                      "tertiary": "#006d2c",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#adc7ff",
+                      "outline-variant": "#c1c6d6",
+                      "surface-container-highest": "#dfe3e8",
+                      "primary-fixed": "#d8e2ff",
+                      "outline": "#727785",
+                      "tertiary-fixed": "#89fa9b",
+                      "primary": "#005bbf",
+                      "tertiary-fixed-dim": "#6ddd81",
+                      "surface-bright": "#f7f9ff",
+                      "surface-container-low": "#f1f4fa",
+                      "on-tertiary-fixed-variant": "#005320",
+                      "inverse-surface": "#2d3135",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#ebeef4",
+                      "secondary-container": "#a9c8fe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "lg": "24px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "base": "4px",
+                      "md": "16px",
+                      "container-max": "1440px",
+                      "xs": "8px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+<!-- SideNavBar (Dark version as per request) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-inverse-surface flex flex-col py-xl border-r border-outline-variant z-50">
+<!-- Brand Identity -->
+<div class="px-lg mb-xl flex items-center gap-sm">
+<img alt="Logo" class="w-10 h-10 rounded-lg object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uh0Jkgnkhdf31AkZEYxeyYpEt0tpjvOrgUmPizmWHs99oVIj9Bp1eZPEnCjfmqslhua5nyKygXqBDwYSqvm6EOTEjlVeQ3Sv3tSE9o_UxCLkne9JKcHgaidHQWZN4gr147octcL0jCBnBPilSb-UFB3fsI4TUh33sEBqphc3L5a7z3f-G8mok1gxSgzojVpXU5RUtAg7jNAhcJkic65JSjYY0VYDX2XCXot0Qees47Py2F_wXFpBsHUSNr8"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-inverse-on-surface">TravelAdmin</h1>
+<p class="font-label-md text-label-md text-outline-variant">Agencia de Viajes</p>
+</div>
+</div>
+<!-- CTA Action -->
+<div class="px-lg mb-lg">
+<button class="w-full py-sm px-md bg-primary-container text-on-primary-container rounded-lg flex items-center justify-center gap-xs font-label-md text-label-md scale-98 active:opacity-80 transition-all hover:brightness-110">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                Nueva Reserva
+            </button>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 px-sm space-y-base overflow-y-auto custom-scrollbar">
+<!-- Active Tab: Inicio -->
+<a class="flex items-center gap-md px-lg py-sm bg-primary-container text-on-primary-container rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-label-md text-label-md">Punto de Venta</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-label-md text-label-md">Rutas y Viajes</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reportes</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="px-sm pt-md border-t border-outline-variant/20">
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 rounded-lg transition-all duration-200 mb-base" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-error hover:bg-error/10 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] h-16 bg-surface border-b border-outline-variant z-40 flex justify-between items-center px-gutter">
+<div class="flex items-center gap-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Panel Administrativo</h2>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" style="font-size: 20px;">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-body-md focus:outline-none focus:border-primary transition-colors" placeholder="Buscar reservas, pasajeros o rutas..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-xs"></div>
+<div class="flex items-center gap-xs">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Admin Global</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Superusuario</p>
+</div>
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a travel agency administrator in a clean modern office setting. The lighting is bright and corporate with a shallow depth of field. The style is minimalist and high-end, focusing on professionalism and reliability in a corporate light-mode environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPi4odoXW460XeBBP_bW-lzQm7z4Rh4kJs1A9N6U8_N27kLR5fLJMNQ_t8IG8B7BCfrgYuQOAkOqNJEqnZcVaJWMAcnug33rW9Vd3p86DmN8-TyCxL28I1ijMitNyJxcSq_OCd4qat661UwoCuis1PeubTrkke-0KEngL6VGQE7j5WPZNcO07xDP-o2xW4zxC1bPKJMYLUm4ZJyI9J0fpCkw41606MXJPwBWWmp10vfJCaxY3vTZQ9Rm6igyBSain6xDtiF1I_AU3r"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="mt-16 p-gutter flex-1">
+<!-- Welcome Header -->
+<div class="mb-xl">
+<h3 class="font-display-lg text-display-lg text-on-surface">¡Buen día, Administrador!</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Aquí tienes el resumen de las operaciones de hoy.</p>
+</div>
+<!-- Metrics Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+<!-- Card 1: Sales -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-primary-container/10 text-primary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<span class="text-tertiary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12.5%
+                        </span>
+</div>
+<p class="font-label-md text-label-md text-outline uppercase tracking-widest mb-xs">Ventas del Día (S/.)</p>
+<p class="font-headline-md text-headline-md text-on-surface">S/. 12,450.00</p>
+</div>
+<!-- Card 2: Tickets -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-secondary-container/30 text-secondary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+</div>
+<span class="text-tertiary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> Meta: 100
+                        </span>
+</div>
+<p class="font-label-md text-label-md text-outline uppercase tracking-widest mb-xs">Boletos Emitidos</p>
+<p class="font-headline-md text-headline-md text-on-surface">85</p>
+</div>
+<!-- Card 3: Capacity -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-tertiary-container/10 text-tertiary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">airline_seat_recline_extra</span>
+</div>
+<div class="w-16 h-1.5 bg-outline-variant rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 65%;"></div>
+</div>
+</div>
+<p class="font-label-md text-label-md text-outline uppercase tracking-widest mb-xs">Asientos Disponibles Hoy</p>
+<p class="font-headline-md text-headline-md text-on-surface">142</p>
+</div>
+</div>
+<!-- Table Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Monitor en Vivo</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Compras en Tiempo Real</p>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs hover:underline">
+                        Ver todo el historial <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/30">
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase tracking-wider">ID Boleto</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase tracking-wider">Cliente</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase tracking-wider">Ruta</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase tracking-wider">Hora</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase tracking-wider">Estado</th>
+<th class="px-lg py-sm font-label-md text-label-md text-outline uppercase tracking-wider text-right">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-label-md text-on-surface">#TK-45920</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center font-bold text-xs">RM</div>
+<span class="font-body-md text-body-md text-on-surface">Ricardo Mendoza</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Lima → Cusco</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">10:45 AM</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-tertiary-container/10 text-tertiary rounded-full text-[11px] font-bold uppercase tracking-wider">Pagado</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-label-md text-on-surface">#TK-45921</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center font-bold text-xs">AV</div>
+<span class="font-body-md text-body-md text-on-surface">Ana Valdivia</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Arequipa → Lima</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">11:02 AM</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-tertiary-container/10 text-tertiary rounded-full text-[11px] font-bold uppercase tracking-wider">Pagado</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-label-md text-on-surface">#TK-45922</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center font-bold text-xs">CP</div>
+<span class="font-body-md text-body-md text-on-surface">Carlos Panta</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Puno → Juliaca</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">11:15 AM</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-on-secondary-container/10 text-on-secondary-container rounded-full text-[11px] font-bold uppercase tracking-wider">Pendiente</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-label-md text-on-surface">#TK-45923</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center font-bold text-xs">SG</div>
+<span class="font-body-md text-body-md text-on-surface">Sofía García</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Trujillo → Chiclayo</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">11:30 AM</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-tertiary-container/10 text-tertiary rounded-full text-[11px] font-bold uppercase tracking-wider">Pagado</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group border-b-0">
+<td class="px-lg py-md font-label-md text-on-surface">#TK-45924</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-error-container/20 text-error flex items-center justify-center font-bold text-xs">JR</div>
+<span class="font-body-md text-body-md text-on-surface">Jorge Rojas</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Lima → Ica</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">11:45 AM</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-tertiary-container/10 text-tertiary rounded-full text-[11px] font-bold uppercase tracking-wider">Pagado</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Floating Action for Quick Access (Optional Interaction) -->
+<div class="fixed bottom-lg right-lg flex flex-col gap-xs items-end">
+<button class="group flex items-center gap-xs bg-primary text-on-primary py-sm px-lg rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Soporte Express</span>
+</button>
+</div>
+</main>
+</div>
+<script>
+        // Micro-interaction for table rows and cards
+        document.querySelectorAll('.grid > div, tbody tr').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-[0.99]');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-[0.99]');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('scale-[0.99]');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Punto de Venta - TravelAdmin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#005bc0",
+                      "on-tertiary-fixed": "#002108",
+                      "on-secondary-container": "#345382",
+                      "on-primary-fixed-variant": "#004493",
+                      "tertiary-container": "#008939",
+                      "surface-variant": "#dfe3e8",
+                      "surface-dim": "#d7dae0",
+                      "on-surface": "#181c20",
+                      "on-error": "#ffffff",
+                      "tertiary": "#006d2c",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#ffffff",
+                      "on-secondary-fixed": "#001b3c",
+                      "inverse-on-surface": "#eef1f7",
+                      "primary-fixed": "#d8e2ff",
+                      "secondary": "#405f8f",
+                      "primary-fixed-dim": "#adc7ff",
+                      "surface-container": "#ebeef4",
+                      "outline": "#727785",
+                      "tertiary-fixed-dim": "#6ddd81",
+                      "primary-container": "#1a73e8",
+                      "on-background": "#181c20",
+                      "on-tertiary-fixed-variant": "#005320",
+                      "inverse-surface": "#2d3135",
+                      "on-surface-variant": "#414754",
+                      "on-secondary-fixed-variant": "#274775",
+                      "secondary-fixed-dim": "#a9c8fe",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#e5e8ee",
+                      "outline-variant": "#c1c6d6",
+                      "primary": "#005bbf",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#adc7ff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#ffffff",
+                      "surface-container-low": "#f1f4fa",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#dfe3e8",
+                      "surface-bright": "#f7f9ff",
+                      "tertiary-fixed": "#89fa9b",
+                      "surface": "#f7f9ff",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#a9c8fe",
+                      "background": "#f7f9ff",
+                      "secondary-fixed": "#d6e3ff",
+                      "on-primary-fixed": "#001a41",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "container-max": "1440px",
+                      "base": "4px",
+                      "xs": "8px",
+                      "lg": "24px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-hidden">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-inverse-surface border-r border-outline-variant flex flex-col py-xl">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-inverse-on-surface">TravelAdmin</h1>
+<p class="font-label-md text-label-md text-on-surface-variant/70 uppercase">Agencia de Viajes</p>
+</div>
+<nav class="flex-1 px-md space-y-base">
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-md px-lg py-sm bg-primary-container text-on-primary-container rounded-lg active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-label-md text-label-md">Punto de Venta</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-label-md text-label-md">Rutas y Viajes</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reportes</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg border-t border-outline-variant/20 space-y-base">
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="ml-64 flex flex-col h-screen">
+<!-- TopAppBar -->
+<header class="h-16 flex justify-between items-center px-gutter bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm text-on-surface">Panel Administrativo</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="flex items-center gap-sm border-l border-outline-variant pl-lg">
+<div class="text-right hidden xl:block">
+<p class="font-label-md text-label-md text-on-surface">Admin User</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sucursal Central</p>
+</div>
+<img alt="Avatar del Administrador" class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A professional headshot of a travel agency administrator in a clean modern office setting. The person is smiling warmly, conveying trust and efficiency. The lighting is soft and natural, emphasizing a high-end corporate aesthetic consistent with a premium management platform. Deep blues and soft greys dominate the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgGiztCezOyCr-6k3Bv0vGNY-w35YPLad1QS_jSriN_JGC5uuUB0nxWLjsZyBkBA06Np-gIlWMAVl7OCUGJvGsPCTODmsZc2UmFk-KrgFscmNMA2JLu5K1VWZESNS2WitPcIjf1Mg-IPGb8HNDjDgTBt6Dba8yahT9SNw8_icf4buQCnX8wMY7j3JghhbKq7suHYQkYYt5r8NUvjFmz4RnonOD8l12RFT5WN3dtp_e3NC5dT7pDa7GF0m3DCwFK4HoiXGd-HyhmiQ3"/>
+</div>
+</div>
+</header>
+<!-- POS Canvas -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Column: Search & Results (60%) -->
+<section class="w-3/5 p-lg overflow-y-auto border-r border-outline-variant flex flex-col gap-lg">
+<!-- Search Module -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex items-center gap-sm mb-md text-primary">
+<span class="material-symbols-outlined">search</span>
+<h2 class="font-headline-sm text-headline-sm">Búsqueda Rápida</h2>
+</div>
+<div class="grid grid-cols-3 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Origen</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-body-lg">location_on</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md" placeholder="Ciudad de salida" type="text" value="Madrid"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Destino</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-body-lg">near_me</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md" placeholder="Seleccione destino" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Fecha</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-body-lg">calendar_today</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md" type="date"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Results Module -->
+<div class="flex-1 flex flex-col min-h-0">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rutas Disponibles</h3>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-full">12 Resultados</span>
+</div>
+<div class="space-y-sm overflow-y-auto pr-xs">
+<!-- Result Card -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-lg p-md hover:border-primary hover:bg-primary-fixed/5 cursor-pointer transition-all active:scale-[0.99] flex items-center justify-between">
+<div class="flex items-center gap-lg">
+<div class="text-center min-w-[80px]">
+<p class="font-headline-sm text-headline-sm text-on-surface">08:30</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Salida</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-xs">
+<span class="font-body-lg text-body-lg font-bold">Madrid</span>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+<span class="font-body-lg text-body-lg font-bold">Barcelona</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Empresa: TransTravel • Servicio: Ejecutivo</p>
+</div>
+</div>
+<div class="text-right flex items-center gap-lg">
+<div>
+<p class="font-headline-sm text-headline-sm text-tertiary">€45.00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">8 asientos libres</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<!-- Result Card -->
+<div class="group bg-primary-container/5 border-2 border-primary rounded-lg p-md cursor-pointer transition-all flex items-center justify-between relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-1 bg-primary"></div>
+<div class="flex items-center gap-lg">
+<div class="text-center min-w-[80px]">
+<p class="font-headline-sm text-headline-sm text-on-surface">10:15</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Salida</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-xs">
+<span class="font-body-lg text-body-lg font-bold">Madrid</span>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+<span class="font-body-lg text-body-lg font-bold">Barcelona</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Empresa: SpeedBus • Servicio: Semicama</p>
+</div>
+</div>
+<div class="text-right flex items-center gap-lg">
+<div>
+<p class="font-headline-sm text-headline-sm text-tertiary">€38.50</p>
+<p class="font-label-sm text-label-sm text-primary font-bold">Seleccionado</p>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+<!-- Result Card -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-lg p-md hover:border-primary hover:bg-primary-fixed/5 cursor-pointer transition-all flex items-center justify-between">
+<div class="flex items-center gap-lg">
+<div class="text-center min-w-[80px]">
+<p class="font-headline-sm text-headline-sm text-on-surface">12:45</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Salida</p>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-xs">
+<span class="font-body-lg text-body-lg font-bold">Madrid</span>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+<span class="font-body-lg text-body-lg font-bold">Barcelona</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Empresa: RailLink • Servicio: Premium</p>
+</div>
+</div>
+<div class="text-right flex items-center gap-lg">
+<div>
+<p class="font-headline-sm text-headline-sm text-tertiary">€62.00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">15 asientos libres</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Sale Summary (40%) -->
+<section class="w-2/5 p-lg bg-surface-container-low flex flex-col gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex-1 flex flex-col shadow-lg">
+<div class="flex items-center gap-sm mb-lg text-primary">
+<span class="material-symbols-outlined">receipt_long</span>
+<h2 class="font-headline-md text-headline-md">Resumen de Venta</h2>
+</div>
+<!-- Passenger Details -->
+<div class="space-y-md mb-xl">
+<p class="font-label-md text-label-md text-outline uppercase tracking-wider">Datos del Pasajero</p>
+<div class="grid grid-cols-1 gap-md">
+<div class="space-y-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">DNI / Pasaporte</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-body-lg">id_card</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary font-bold text-body-lg" placeholder="Ingrese documento" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Nombre Completo</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-body-lg">person</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary text-body-md" placeholder="Nombre y apellidos" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Selected Route Summary -->
+<div class="bg-surface-container-high rounded-lg p-md mb-auto">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Madrid → Barcelona</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Salida: Hoy, 10:15 AM</p>
+</div>
+<span class="text-primary font-bold">€38.50</span>
+</div>
+<div class="flex justify-between items-center pt-sm border-t border-outline-variant">
+<span class="font-label-md text-label-md">Tasa de Gestión</span>
+<span class="font-label-md text-label-md">€1.50</span>
+</div>
+</div>
+<!-- Final Total -->
+<div class="py-lg border-y border-outline-variant border-dashed my-lg flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-on-surface">Total a Pagar</span>
+<span class="font-display-lg text-display-lg text-primary">€40.00</span>
+</div>
+<!-- Payment Actions -->
+<div class="grid grid-cols-2 gap-md">
+<button class="flex flex-col items-center justify-center gap-xs py-lg bg-tertiary-container text-on-tertiary-container rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined" style="font-size: 32px;">payments</span>
+<span class="font-label-md text-label-md uppercase font-bold">Cobrar en Efectivo</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs py-lg bg-primary text-on-primary rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined" style="font-size: 32px;">credit_card</span>
+<span class="font-label-md text-label-md uppercase font-bold">Cobrar con Tarjeta</span>
+</button>
+</div>
+</div>
+<!-- Secondary Actions -->
+<div class="flex gap-md">
+<button class="flex-1 py-sm bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-lg border border-outline-variant hover:bg-outline-variant/20 transition-colors">
+                        Cancelar Operación
+                    </button>
+<button class="flex-1 py-sm bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-lg border border-outline-variant hover:bg-outline-variant/20 transition-colors">
+                        Aplicar Descuento
+                    </button>
+</div>
+</section>
+</main>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simulate quick search functionality
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('ring-2', 'ring-primary-container');
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('ring-2', 'ring-primary-container');
+            });
+        });
+
+        // Simple feedback for result selection
+        const results = document.querySelectorAll('.group.bg-surface-container-lowest');
+        results.forEach(res => {
+            res.addEventListener('click', () => {
+                // In a real app, this would update the right panel data
+                console.log('Ruta seleccionada');
+            });
+        });
+
+        // Shortcut listener for POS efficiency
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault();
+                document.querySelector('input[placeholder="Ciudad de salida"]').focus();
+            }
+            if (e.key === 'F1') {
+                e.preventDefault();
+                alert('Iniciando pago en efectivo...');
+            }
+            if (e.key === 'F2') {
+                e.preventDefault();
+                alert('Iniciando pago con tarjeta...');
+            }
+        });
+    </script>
+</body></html>

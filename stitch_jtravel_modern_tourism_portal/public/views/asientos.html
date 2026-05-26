@@ -1,0 +1,98 @@
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+    <nav class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+        <div class="flex items-center gap-8">
+            <h1 class="text-2xl font-bold text-primary tracking-tighter cursor-pointer" onclick="Router.navigate('/')">JTRAVEL</h1>
+        </div>
+    </nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+    <header class="mb-12 flex justify-between items-center">
+        <div>
+            <h1 class="text-headline-lg font-headline-lg text-primary mb-2">Selecciona tus asientos</h1>
+            <p class="text-body-md font-body-md text-on-surface-variant">Elige el lugar perfecto para tu próximo viaje.</p>
+        </div>
+        <button onclick="Router.navigate('/resultados')" class="text-secondary hover:text-primary flex items-center gap-1 font-label-md">
+            <span class="material-symbols-outlined">arrow_back</span> Volver a resultados
+        </button>
+    </header>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Bus Layout Column -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+            <!-- Legend -->
+            <div class="flex flex-wrap justify-center gap-6 mb-12 bg-surface-container-low p-6 rounded-xl border border-outline-variant w-full">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded bg-[#22C55E] border border-outline-variant"></div>
+                    <span class="text-label-md font-label-md">Disponible</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded bg-primary-container border border-outline-variant"></div>
+                    <span class="text-label-md font-label-md">Seleccionado</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded bg-surface-container-highest border border-outline-variant"></div>
+                    <span class="text-label-md font-label-md">Ocupado / Bloqueado</span>
+                </div>
+            </div>
+            
+            <!-- Bus Visualization -->
+            <div class="relative bg-surface-container-high p-8 md:p-12 rounded-[64px] border-4 border-outline-variant w-full max-w-[400px] shadow-sm">
+                <!-- Front of bus -->
+                <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-32 h-12 bg-surface-container-highest rounded-t-3xl border-t-4 border-l-4 border-r-4 border-outline-variant flex items-center justify-center">
+                    <span class="material-symbols-outlined text-outline">directions_bus</span>
+                </div>
+                
+                <div class="grid grid-cols-5 gap-y-6" id="bus-layout">
+                    <!-- Seats injected via JS -->
+                </div>
+                
+                <!-- Back of bus -->
+                <div class="mt-8 border-t border-outline-variant pt-6 text-center">
+                    <span class="text-label-sm font-label-sm text-outline uppercase tracking-widest">Motor Posterior</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Side Panel Column -->
+        <div class="lg:col-span-5">
+            <div class="bg-surface-container-lowest p-8 rounded-2xl shadow-[0_20px_40px_rgba(0,31,63,0.08)] border border-outline-variant sticky top-28">
+                <h2 class="text-headline-md font-headline-md text-primary mb-6">Resumen de viaje</h2>
+                <div class="space-y-6 mb-8">
+                    <div class="flex justify-between items-start border-b border-outline-variant pb-4">
+                        <div>
+                            <p class="text-label-md font-label-md text-on-surface-variant mb-1">Ruta</p>
+                            <p class="text-body-md font-bold text-primary" id="route-text">--</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-label-md font-label-md text-on-surface-variant mb-1">Fecha</p>
+                            <p class="text-body-md font-bold text-primary" id="date-text">--</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-label-md font-label-md text-on-surface-variant mb-3">Asientos Seleccionados</p>
+                        <div class="flex flex-wrap gap-2" id="selected-list">
+                            <p class="text-body-md italic text-on-surface-variant">Ningún asiento seleccionado</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center py-4 bg-primary-container/5 px-4 rounded-lg">
+                        <span class="text-headline-md font-headline-md text-primary">Subtotal</span>
+                        <span class="text-headline-md font-headline-md text-primary" id="total-price">0,00 €</span>
+                    </div>
+                </div>
+                
+                <!-- Alert Box -->
+                <div class="flex items-start gap-3 bg-secondary-container/30 p-4 rounded-xl mb-8 border border-secondary-container">
+                    <span class="material-symbols-outlined text-secondary text-xl">timer</span>
+                    <p class="text-label-md font-label-md text-on-secondary-fixed-variant leading-relaxed">
+                        Tus asientos se reservarán por <span class="font-bold">10 minutos</span> para completar el proceso de pago de forma segura.
+                    </p>
+                </div>
+                
+                <button id="checkout-btn" class="w-full bg-primary-container text-white py-4 rounded-xl text-body-md font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-30 disabled:cursor-not-allowed" disabled>
+                    Continuar al Pago
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</main>

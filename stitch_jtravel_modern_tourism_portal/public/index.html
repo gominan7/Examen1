@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>JTRAVEL | Sistema de Reservas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-effect { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); }
+        .hero-gradient { background: linear-gradient(rgba(0, 6, 19, 0.4), rgba(0, 6, 19, 0.2)); }
+        .search-card-hover:hover { box-shadow: 0 4px 20px rgba(0, 31, 63, 0.08); transform: translateY(-2px); }
+        .bus-container { perspective: 1000px; }
+        .seat { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .seat:hover:not(.occupied) { transform: translateY(-2px); }
+        .checkout-card-shadow { box-shadow: 0 4px 20px rgba(0, 31, 63, 0.04); }
+        input:focus { outline: none; border-color: #000613 !important; }
+        .success-checkmark { animation: checkmark-scale 0.5s ease-out forwards; }
+        @keyframes checkmark-scale { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        /* Prevent layout shift during transitions */
+        #app { opacity: 1; transition: opacity 0.3s ease; }
+        #app.fade-out { opacity: 0; }
+    </style>
+    <script src="/js/tailwind-config.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <div id="app"></div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

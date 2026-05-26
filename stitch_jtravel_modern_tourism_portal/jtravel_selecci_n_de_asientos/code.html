@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .bus-container { perspective: 1000px; }
+        .seat { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .seat:hover:not(.occupied) { transform: translateY(-2px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#d5e3ff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#dde0e4",
+                      "outline-variant": "#c4c6cf",
+                      "on-tertiary-container": "#6487bf",
+                      "on-secondary-fixed": "#181c1f",
+                      "secondary-fixed": "#e0e3e7",
+                      "on-secondary-container": "#5f6367",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#001e41",
+                      "surface-container-highest": "#e2e2e5",
+                      "surface-bright": "#f9f9fc",
+                      "surface-container-high": "#e8e8ea",
+                      "on-tertiary-fixed-variant": "#1f477b",
+                      "on-primary-fixed": "#001c3a",
+                      "surface-tint": "#476083",
+                      "primary-container": "#001f3f",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#43474e",
+                      "primary-fixed": "#d4e3ff",
+                      "on-tertiary-fixed": "#001b3c",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f0f0f3",
+                      "background": "#f9f9fc",
+                      "tertiary-fixed-dim": "#a7c8ff",
+                      "surface-variant": "#e2e2e5",
+                      "surface-dim": "#dadadc",
+                      "on-background": "#1a1c1e",
+                      "on-primary-fixed-variant": "#2f486a",
+                      "primary-fixed-dim": "#afc8f0",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#6f88ad",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#c3c7cb",
+                      "surface-container": "#eeeef0",
+                      "secondary": "#5b5f62",
+                      "on-secondary-fixed-variant": "#43474b",
+                      "inverse-primary": "#afc8f0",
+                      "primary": "#000613",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-low": "#f3f3f6",
+                      "surface": "#f9f9fc",
+                      "outline": "#74777f",
+                      "tertiary": "#000512",
+                      "inverse-surface": "#2f3133",
+                      "on-surface": "#1a1c1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-xl-mobile": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<img alt="JTRAVEL" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujo2D69mm5ZD5OubYmhMJ3VR7WPqJ7SkN_pdEwqHHA0YMh5oWPJ2SNmamB9ItmlNl-x51HZLaqYj9CQuwLANGp9hKQtq5RM-tlBLK9f66sef-MdZQFG90Tg6qN_rS-GWc8UZb23E854CrvTHZgnhOLoITwquv10rx7dYEs-9dX6bO2I_xc5QP5d9Smkb8DnQnp5PcQoG_oyUrbAcy3jOfb49Iu5X7SG533hjIFKBTCIVQjk3KRgxLe22ZXV"/>
+<div class="hidden md:flex gap-6">
+<a class="text-secondary hover:text-primary transition-colors text-label-md font-label-md" href="#">Destinos</a>
+<a class="text-secondary hover:text-primary transition-colors text-label-md font-label-md" href="#">Paquetes</a>
+<a class="text-secondary hover:text-primary transition-colors text-label-md font-label-md" href="#">Ofertas</a>
+<a class="text-secondary hover:text-primary transition-colors text-label-md font-label-md" href="#">Contacto</a>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary px-6 py-2.5 rounded-lg text-label-md font-label-md font-bold hover:opacity-90 active:scale-95 transition-all">
+                Reservar Ahora
+            </button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<header class="mb-12">
+<h1 class="text-headline-lg font-headline-lg text-primary mb-2">Selecciona tus asientos</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Elige el lugar perfecto para tu próximo viaje en bus de lujo.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Bus Layout Column -->
+<div class="lg:col-span-7 flex flex-col items-center">
+<!-- Legend -->
+<div class="flex flex-wrap justify-center gap-6 mb-12 bg-surface-container-low p-6 rounded-xl border border-outline-variant w-full">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-[#22C55E] border border-outline-variant"></div>
+<span class="text-label-md font-label-md">Disponible</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary-container border border-outline-variant"></div>
+<span class="text-label-md font-label-md">Seleccionado</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-container-highest border border-outline-variant"></div>
+<span class="text-label-md font-label-md">Ocupado</span>
+</div>
+</div>
+<!-- Bus Visualization -->
+<div class="relative bg-surface-container-high p-8 md:p-12 rounded-[64px] border-4 border-outline-variant w-full max-w-[400px] shadow-sm">
+<!-- Front of bus -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-32 h-12 bg-surface-container-highest rounded-t-3xl border-t-4 border-l-4 border-r-4 border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">directions_bus</span>
+</div>
+<!-- Seats Grid -->
+<div class="grid grid-cols-5 gap-y-6">
+<!-- Driver area row -->
+<div class="col-span-5 flex justify-end mb-8 pr-2">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-outline">airline_seat_recline_normal</span>
+</div>
+</div>
+<!-- Rows 1-10 -->
+<script>
+                            const occupiedSeats = [3, 7, 15, 16, 22, 30, 31, 35, 38];
+                            const container = document.currentScript.parentElement;
+                            
+                            for (let i = 1; i <= 40; i++) {
+                                const isAisles = (i % 5 === 3);
+                                if (isAisles) {
+                                    const aisle = document.createElement('div');
+                                    aisle.className = "h-12 flex items-center justify-center text-outline-variant opacity-30 select-none";
+                                    aisle.innerHTML = '<span class="material-symbols-outlined text-xs">more_vert</span>';
+                                    container.appendChild(aisle);
+                                } else {
+                                    const seatNum = Math.floor(i / 5) * 4 + (i % 5 > 3 ? i % 5 - 1 : i % 5);
+                                    const isOccupied = occupiedSeats.includes(seatNum);
+                                    const seat = document.createElement('button');
+                                    seat.className = `seat relative w-12 h-12 rounded-lg border-2 flex items-center justify-center font-bold text-xs shadow-sm ${isOccupied ? 'occupied bg-surface-container-highest border-outline-variant text-outline cursor-not-allowed' : 'bg-[#22C55E]/10 border-[#22C55E] text-[#166534] hover:bg-[#22C55E] hover:text-white'}`;
+                                    seat.dataset.id = seatNum;
+                                    seat.dataset.price = "45";
+                                    seat.innerHTML = seatNum;
+                                    
+                                    if (!isOccupied) {
+                                        seat.onclick = () => toggleSeat(seat);
+                                    }
+                                    container.appendChild(seat);
+                                }
+                            }
+                        </script>
+</div>
+<!-- Back of bus -->
+<div class="mt-8 border-t border-outline-variant pt-6 text-center">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-widest">Motor Posterior</span>
+</div>
+</div>
+</div>
+<!-- Side Panel Column -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-[0_20px_40px_rgba(0,31,63,0.08)] border border-outline-variant sticky top-28">
+<h2 class="text-headline-md font-headline-md text-primary mb-6">Resumen de viaje</h2>
+<div class="space-y-6 mb-8">
+<div class="flex justify-between items-start border-b border-outline-variant pb-4">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-1">Ruta</p>
+<p class="text-body-md font-bold text-primary">Madrid — Barcelona</p>
+</div>
+<div class="text-right">
+<p class="text-label-md font-label-md text-on-surface-variant mb-1">Fecha</p>
+<p class="text-body-md font-bold text-primary">12 Oct 2024</p>
+</div>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-3">Asientos Seleccionados</p>
+<div class="flex flex-wrap gap-2" id="selected-list">
+<p class="text-body-md italic text-on-surface-variant">Ningún asiento seleccionado</p>
+</div>
+</div>
+<div class="flex justify-between items-center py-4 bg-primary-container/5 px-4 rounded-lg">
+<span class="text-headline-md font-headline-md text-primary">Subtotal</span>
+<span class="text-headline-md font-headline-md text-primary" id="total-price">0,00 €</span>
+</div>
+</div>
+<!-- Alert Box -->
+<div class="flex items-start gap-3 bg-secondary-container/30 p-4 rounded-xl mb-8 border border-secondary-container">
+<span class="material-symbols-outlined text-secondary text-xl">timer</span>
+<p class="text-label-md font-label-md text-on-secondary-fixed-variant leading-relaxed">
+                            Tus asientos se reservarán por <span class="font-bold">10 minutos</span> para completar el proceso de pago de forma segura.
+                        </p>
+</div>
+<button class="w-full bg-primary-container text-on-primary py-4 rounded-xl text-body-md font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-30 disabled:cursor-not-allowed" disabled="" id="checkout-btn">
+                        Continuar al Pago
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center mt-6 text-label-sm font-label-sm text-on-surface-variant">
+                        Impuestos y tasas incluidos en el precio total
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container border-t border-outline-variant mt-24">
+<div class="w-full px-margin-desktop py-16 flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary">JTRAVEL</span>
+<p class="text-label-sm font-label-sm text-on-surface-variant">© 2024 JTRAVEL Agencia de Viajes. Exploración sin esfuerzo.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Sobre Nosotros</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Términos</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Privacidad</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Contacto</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Soporte</a>
+</div>
+</div>
+</footer>
+<script>
+        let selectedSeats = [];
+        const seatPrice = 45;
+
+        function toggleSeat(seatElement) {
+            const seatId = seatElement.dataset.id;
+            const index = selectedSeats.indexOf(seatId);
+
+            if (index > -1) {
+                // Deselect
+                selectedSeats.splice(index, 1);
+                seatElement.classList.remove('bg-primary-container', 'text-white', 'border-primary-container');
+                seatElement.classList.add('bg-[#22C55E]/10', 'text-[#166534]', 'border-[#22C55E]');
+            } else {
+                // Select
+                selectedSeats.push(seatId);
+                seatElement.classList.add('bg-primary-container', 'text-white', 'border-primary-container');
+                seatElement.classList.remove('bg-[#22C55E]/10', 'text-[#166534]', 'border-[#22C55E]');
+            }
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const listContainer = document.getElementById('selected-list');
+            const totalDisplay = document.getElementById('total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (selectedSeats.length === 0) {
+                listContainer.innerHTML = '<p class="text-body-md italic text-on-surface-variant">Ningún asiento seleccionado</p>';
+                checkoutBtn.disabled = true;
+            } else {
+                listContainer.innerHTML = selectedSeats.map(id => `
+                    <div class="px-4 py-2 bg-secondary-container rounded-lg flex items-center gap-2 animate-in fade-in slide-in-from-bottom-1">
+                        <span class="text-body-md font-bold text-primary">#${id}</span>
+                        <span class="material-symbols-outlined text-sm text-secondary">airline_seat_recline_extra</span>
+                    </div>
+                `).join('');
+                checkoutBtn.disabled = false;
+            }
+
+            const total = selectedSeats.length * seatPrice;
+            totalDisplay.textContent = total.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
+        }
+    </script>
+</body></html>

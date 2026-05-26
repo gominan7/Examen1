@@ -1,0 +1,53 @@
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+    <nav class="flex justify-between items-center w-full px-5 md:px-margin-desktop py-4 max-w-container-max mx-auto">
+        <h1 class="text-2xl font-bold text-primary tracking-tighter cursor-pointer" onclick="Router.navigate('/')">JTRAVEL</h1>
+    </nav>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-16 md:py-24">
+    <!-- Success Animation & Headline -->
+    <div class="text-center mb-12">
+        <div class="inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 bg-primary-container text-white rounded-full mb-6 success-checkmark shadow-lg">
+            <span class="material-symbols-outlined text-5xl md:text-6xl">check_circle</span>
+        </div>
+        <h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-primary mb-4">¡Tu viaje está confirmado!</h1>
+        <p class="text-body-lg text-secondary max-w-lg mx-auto">Hemos preparado todo para que tu experiencia sea inolvidable.</p>
+    </div>
+    
+    <!-- Ticket Details Card -->
+    <div class="w-full max-w-[600px] bg-white rounded-xl overflow-hidden shadow-[0_20px_40px_rgba(0,31,63,0.04)] border border-outline-variant mb-10 transition-transform hover:scale-[1.01]">
+        <div class="bg-primary-container p-6 text-white flex justify-between items-center">
+            <h2 class="text-headline-md font-headline-md">Detalles del Boleto</h2>
+            <span class="material-symbols-outlined">confirmation_number</span>
+        </div>
+        <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
+            <div class="space-y-1">
+                <span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Ruta</span>
+                <p class="text-body-md font-bold text-primary" id="ticket-route">--</p>
+            </div>
+            <div class="space-y-1">
+                <span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Fecha</span>
+                <p class="text-body-md font-bold text-primary" id="ticket-date">--</p>
+            </div>
+            <div class="space-y-1">
+                <span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Pasajero</span>
+                <p class="text-body-md font-bold text-primary" id="ticket-passenger">--</p>
+            </div>
+            <div class="space-y-1">
+                <span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Asientos</span>
+                <div class="flex items-center gap-2 flex-wrap" id="ticket-seats">
+                    --
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-dashed border-outline-variant p-6 bg-surface-container-low text-center">
+            <p class="text-body-md text-on-surface-variant italic">Hemos enviado tu boleto electrónico a tu correo</p>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 w-full justify-center items-center">
+        <button id="btn-home" class="w-full sm:w-auto min-w-[200px] bg-white border-2 border-primary-container text-primary-container px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg">home</span> Volver al Inicio
+        </button>
+    </div>
+</main>

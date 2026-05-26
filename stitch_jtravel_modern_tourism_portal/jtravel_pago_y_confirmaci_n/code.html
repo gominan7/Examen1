@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - JTRAVEL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .checkout-card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 31, 63, 0.04);
+        }
+        input:focus {
+            outline: none;
+            border-color: #000613 !important;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#c3c7cb",
+                      "surface-dim": "#dadadc",
+                      "surface-tint": "#476083",
+                      "inverse-primary": "#afc8f0",
+                      "primary": "#000613",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#d5e3ff",
+                      "error": "#ba1a1a",
+                      "outline": "#74777f",
+                      "surface-container": "#eeeef0",
+                      "surface-variant": "#e2e2e5",
+                      "inverse-surface": "#2f3133",
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#1a1c1e",
+                      "tertiary-fixed-dim": "#a7c8ff",
+                      "outline-variant": "#c4c6cf",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#181c1f",
+                      "secondary": "#5b5f62",
+                      "secondary-container": "#dde0e4",
+                      "tertiary-container": "#001e41",
+                      "surface-bright": "#f9f9fc",
+                      "on-primary-fixed-variant": "#2f486a",
+                      "primary-fixed-dim": "#afc8f0",
+                      "primary-container": "#001f3f",
+                      "on-surface": "#1a1c1e",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#001c3a",
+                      "on-tertiary-container": "#6487bf",
+                      "surface-container-high": "#e8e8ea",
+                      "surface": "#f9f9fc",
+                      "background": "#f9f9fc",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#1f477b",
+                      "surface-container-highest": "#e2e2e5",
+                      "secondary-fixed": "#e0e3e7",
+                      "primary-fixed": "#d4e3ff",
+                      "on-secondary-container": "#5f6367",
+                      "inverse-on-surface": "#f0f0f3",
+                      "on-surface-variant": "#43474e",
+                      "on-primary-container": "#6f88ad",
+                      "tertiary": "#000512",
+                      "surface-container-low": "#f3f3f6",
+                      "on-secondary-fixed-variant": "#43474b",
+                      "on-tertiary-fixed": "#001b3c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest sticky top-0 z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<img alt="Logo de JTRAVEL" class="h-8 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujo2D69mm5ZD5OubYmhMJ3VR7WPqJ7SkN_pdEwqHHA0YMh5oWPJ2SNmamB9ItmlNl-x51HZLaqYj9CQuwLANGp9hKQtq5RM-tlBLK9f66sef-MdZQFG90Tg6qN_rS-GWc8UZb23E854CrvTHZgnhOLoITwquv10rx7dYEs-9dX6bO2I_xc5QP5d9Smkb8DnQnp5PcQoG_oyUrbAcy3jOfb49Iu5X7SG533hjIFKBTCIVQjk3KRgxLe22ZXV"/>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Destinos</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Paquetes</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Ofertas</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Contacto</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md transition-all active:scale-95">
+                    Reservar Ahora
+                </button>
+<span class="material-symbols-outlined text-primary cursor-pointer md:hidden" data-icon="menu">menu</span>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Columna Izquierda: Datos del Pasajero -->
+<section class="lg:col-span-7 space-y-12">
+<div class="space-y-4">
+<h1 class="font-headline-lg text-headline-lg text-primary">Datos del Pasajero</h1>
+<p class="text-secondary font-body-md text-body-md">Por favor, completa la información exacta tal como aparece en tu documento oficial de viaje.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary">Nombre completo</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md placeholder:text-secondary-fixed-dim transition-all checkout-card-shadow" placeholder="Ej. Juan Pérez García" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary">Documento de Identidad</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md placeholder:text-secondary-fixed-dim transition-all checkout-card-shadow" placeholder="DNI / Pasaporte" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary">Correo electrónico</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md placeholder:text-secondary-fixed-dim transition-all checkout-card-shadow" placeholder="correo@ejemplo.com" type="email"/>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Resumen del Viaje</h3>
+<div class="bg-surface-container-low p-6 rounded-xl flex items-start gap-6">
+<div class="w-32 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A serene aerial view of a pristine tropical island in the Maldives with crystal clear turquoise waters and a white sand beach. The scene is bathed in soft, bright morning sunlight, reflecting a luxurious and calm travel experience. The color palette is dominated by vibrant blues and soft whites, embodying a high-end corporate travel aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARMwc6RYoZ3mcOd8YlgWGK4WmiZl1de8Yk_yJynk221wNU1emRTB5lvl69tp8KOQJC4sgNN4bndC9DMlMfUR2IEmyHbIrVwqFfYzmErahuHlnkNSO9tN4hPXCN-QALqnoEWAP-tIwcxxnjTXCdJnJmdbPLlUJfh5pPWkknM_V7lZjC0pZUvJ9V2ak27zh1sEJ-tjNPogSXmLAe-iY_vlO4MC2iXs7F5HgYO9CFp_3meytjGre_A6UIs92Pb9nl45pUzhlcumaysme8"/>
+</div>
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-primary">Paquete: Maldivas Premium</p>
+<p class="text-secondary font-body-md text-body-md">7 Noches, All Inclusive</p>
+<p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Salida: 15 OCT 2024</p>
+</div>
+</div>
+</div>
+</form>
+</section>
+<!-- Columna Derecha: Método de Pago & Resumen -->
+<aside class="lg:col-span-5 space-y-8">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 checkout-card-shadow">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Método de Pago</h2>
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant mb-8">
+<button class="flex-1 pb-4 text-center font-label-md text-label-md text-primary border-b-2 border-primary transition-all" id="tab-card" onclick="switchTab('card')">
+                            Tarjeta Crédito/Débito
+                        </button>
+<button class="flex-1 pb-4 text-center font-label-md text-label-md text-secondary hover:text-primary transition-all" id="tab-digital" onclick="switchTab('digital')">
+                            Billeteras Digitales
+                        </button>
+</div>
+<!-- Card Form -->
+<div class="space-y-6" id="card-form">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary">Número de tarjeta</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md pl-12" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary" data-icon="credit_card">credit_card</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary">Vencimiento</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md" placeholder="MM/AA" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary">CVV</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md" placeholder="***" type="password"/>
+</div>
+</div>
+</div>
+<div class="hidden py-8 text-center space-y-4" id="digital-form">
+<p class="text-secondary font-body-md text-body-md">Serás redirigido para completar el pago de forma segura.</p>
+<div class="flex justify-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="qr_code">qr_code</span>
+</div>
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+</div>
+</div>
+</div>
+<!-- Resumen de Compra -->
+<div class="mt-12 pt-8 border-t border-outline-variant space-y-4">
+<h3 class="font-label-md text-label-md text-secondary uppercase tracking-widest">Resumen de Compra</h3>
+<div class="flex justify-between items-center">
+<span class="text-secondary font-body-md text-body-md">Paquete Maldivas Premium</span>
+<span class="text-on-surface font-body-md text-body-md">$2,450.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-secondary font-body-md text-body-md">Tasas e Impuestos</span>
+<span class="text-on-surface font-body-md text-body-md">$180.00</span>
+</div>
+<div class="flex justify-between items-center pt-4">
+<span class="text-primary font-headline-md text-headline-md">Total a pagar</span>
+<span class="text-primary font-headline-md text-headline-md">$2,630.00</span>
+</div>
+</div>
+<button class="w-full mt-10 bg-primary text-on-primary py-4 rounded-lg font-label-md text-label-md font-bold transition-all hover:bg-primary-container active:scale-[0.98] shadow-lg">
+                        Pagar y Confirmar
+                    </button>
+<p class="mt-6 text-center text-secondary font-label-sm text-label-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+                        Pago seguro encriptado SSL
+                    </p>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container mt-16">
+<div class="w-full px-margin-desktop py-16 flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto border-t border-outline-variant">
+<div class="mb-8 md:mb-0 text-center md:text-left">
+<p class="text-primary font-headline-md text-headline-md font-bold mb-2">JTRAVEL</p>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-xs">© 2024 JTRAVEL Agencia de Viajes. Exploración sin esfuerzo.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Sobre Nosotros</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Términos</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Privacidad</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Contacto</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Soporte</a>
+</div>
+</div>
+</footer>
+<script>
+        function switchTab(tab) {
+            const cardTab = document.getElementById('tab-card');
+            const digitalTab = document.getElementById('tab-digital');
+            const cardForm = document.getElementById('card-form');
+            const digitalForm = document.getElementById('digital-form');
+
+            if (tab === 'card') {
+                cardTab.classList.add('border-primary', 'text-primary');
+                cardTab.classList.remove('text-secondary');
+                digitalTab.classList.remove('border-primary', 'text-primary');
+                digitalTab.classList.add('text-secondary');
+                cardForm.classList.remove('hidden');
+                digitalForm.classList.add('hidden');
+            } else {
+                digitalTab.classList.add('border-primary', 'text-primary');
+                digitalTab.classList.remove('text-secondary');
+                cardTab.classList.remove('border-primary', 'text-primary');
+                cardTab.classList.add('text-secondary');
+                digitalForm.classList.remove('hidden');
+                cardForm.classList.add('hidden');
+            }
+        }
+    </script>
+</body></html>

@@ -1,0 +1,36 @@
+# Documento de Análisis y Diseño: Sistema de Venta Turística
+
+## 1. Objetivo General del Sistema
+[cite_start]Facilitar, registrar y administrar la venta de pasajes para rutas turísticas de manera rápida y sin errores[cite: 6].
+
+## 2. Actores del Sistema
+* [cite_start]**El Cliente (Turista):** Es quien busca destinos, consulta horarios, elige sus asientos y paga su pasaje[cite: 8].
+* [cite_start]**El Vendedor/Administrador:** Es el empleado que registra ventas presenciales, crea nuevas rutas turísticas y revisa cuánto dinero se hizo[cite: 9].
+
+## 3. Requisitos Funcionales y No Funcionales
+
+### Funcionales
+* [cite_start]**Búsqueda de rutas:** El módulo del cliente debe incluir un buscador donde el usuario pueda seleccionar su lugar de origen, destino y la fecha del viaje[cite: 55].
+* [cite_start]**Consulta de disponibilidad:** El sistema debe mostrar los horarios disponibles, los precios y la cantidad de asientos libres[cite: 56].
+* [cite_start]**Selección gráfica de asientos:** El sistema debe mostrar un mapa interactivo (croquis) del vehículo[cite: 57].
+* [cite_start]**Registro de pasajeros (Checkout):** El sistema debe proporcionar un formulario para recolectar los datos del turista, como nombre, documento de identidad y correo[cite: 59].
+* [cite_start]**Integración de pagos:** Debe contar con una pasarela de pagos conectada para cobrar mediante tarjetas de crédito/débito o billeteras digitales[cite: 60].
+* [cite_start]**Emisión y notificación de boletos:** Al aprobarse un pago, el sistema debe generar el boleto y enviarlo automáticamente al correo del cliente[cite: 61].
+* [cite_start]**Gestión de catálogo turístico:** El administrador debe poder crear, modificar y eliminar rutas, asignar vehículos, definir horarios y establecer precios[cite: 62].
+* [cite_start]**Monitoreo en vivo:** El panel del vendedor debe tener una bandeja de entrada para visualizar las compras web que ingresan en tiempo real[cite: 63].
+* [cite_start]**Venta de taquilla y reportes:** El módulo del vendedor debe permitir el registro de ventas manuales, cambios, anulaciones y generar reportes de ingresos[cite: 64, 65].
+
+### No Funcionales
+* [cite_start]**Sincronización estricta:** El sistema debe gestionar el estado de los asientos en tiempo real[cite: 67].
+* [cite_start]**Seguridad de acceso:** El módulo del vendedor debe estar restringido y permitir el acceso única y exclusivamente mediante credenciales[cite: 69].
+* [cite_start]**Transacciones seguras:** El procesamiento de los pagos electrónicos debe realizarse a través de un sistema o integración segura[cite: 70].
+* [cite_start]**Usabilidad y rendimiento:** La página web debe ser rápida, visualmente atractiva y estar optimizada[cite: 71].
+
+## 4. Regla de Negocio Crítica (El Motor Anti-Sobreventa)
+* [cite_start]Al momento de seleccionar un asiento en la web, el sistema debe cambiar su estado a "Bloqueado" temporalmente durante el proceso de pago para impedir compras simultáneas[cite: 68].
+* [cite_start]Si el pago se procesa con éxito, el asiento pasa a "Ocupado"; si se cae o expira el tiempo, el asiento se libera[cite: 43, 350].
+
+## 5. Arquitectura de la Base de Datos (Modelo Relacional)
+* [cite_start]**Tablas de Catálogo:** `Usuarios_Admin` (acceso), `Vehiculos` (medios de transporte), `Asientos_Vehiculo` (plantilla física) y `Rutas` (trayectos generales)[cite: 76, 78, 80, 81].
+* [cite_start]**Tablas de Operación:** `Viajes` (une ruta y vehículo) y `Estado_Asientos_Viaje` (controla el cronómetro de bloqueo de cada asiento)[cite: 83, 85, 87].
+* [cite_start]**Tablas de Ventas:** `Pasajeros` (información del cliente) y `Boletos` (registra la transacción final y el método de pago)[cite: 88, 90].

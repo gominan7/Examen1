@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JTRAVEL | Exploración sin esfuerzo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 6, 19, 0.4), rgba(0, 6, 19, 0.2));
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#afc8f0",
+                      "tertiary-container": "#001e41",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed": "#001b3c",
+                      "on-error-container": "#93000a",
+                      "primary": "#000613",
+                      "surface-container": "#eeeef0",
+                      "on-background": "#1a1c1e",
+                      "secondary-fixed": "#e0e3e7",
+                      "background": "#f9f9fc",
+                      "on-primary-fixed": "#001c3a",
+                      "surface-container-high": "#e8e8ea",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#1a1c1e",
+                      "surface-container-low": "#f3f3f6",
+                      "on-tertiary-container": "#6487bf",
+                      "on-primary-fixed-variant": "#2f486a",
+                      "on-secondary-fixed": "#181c1f",
+                      "outline-variant": "#c4c6cf",
+                      "secondary-container": "#dde0e4",
+                      "secondary-fixed-dim": "#c3c7cb",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#d4e3ff",
+                      "on-surface-variant": "#43474e",
+                      "secondary": "#5b5f62",
+                      "inverse-on-surface": "#f0f0f3",
+                      "on-secondary-fixed-variant": "#43474b",
+                      "surface-dim": "#dadadc",
+                      "primary-container": "#001f3f",
+                      "on-tertiary-fixed-variant": "#1f477b",
+                      "surface-bright": "#f9f9fc",
+                      "surface-tint": "#476083",
+                      "on-secondary-container": "#5f6367",
+                      "on-primary-container": "#6f88ad",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#a7c8ff",
+                      "inverse-primary": "#afc8f0",
+                      "surface-variant": "#e2e2e5",
+                      "inverse-surface": "#2f3133",
+                      "tertiary": "#000512",
+                      "surface": "#f9f9fc",
+                      "outline": "#74777f",
+                      "surface-container-highest": "#e2e2e5",
+                      "tertiary-fixed": "#d5e3ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-xl-mobile": ["Inter"],
+                      "label-md": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest sticky top-0 z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<img alt="Logo de JTRAVEL" class="h-8 w-auto" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAB4CAYAAADc36SXAAAQAElEQVR4AeydC5AcxXnH/9+szrxEAAcQFre7qkBwxQ9SZREoBd3uSeHhAA6gB0n8AJkAclLGlLFxlQEnwoTEqcIOdsrBwanEEAIIMBjbmBBIuNsTYEwpTqhUjB0bc3t3BoPLEAeEImmn072rOc3qdqd7dmdud3b/W9M7Pd3ffN3967v9b3fPzHrgiwRIgARIgAQ6IEAB6QAaTyEBEiABEgAoIPwrIIFeEWC5JJBxAhSQjHcgq08CJEACvSJAAekVeZZLAiRAAhknkGEByTh5Vp8ESIAEMk6AApLxDmT1SYAESKBXBCggvSLPckkgwwRYdRIwBCgghgIDCZAACZBAbAIUkNjIeAIJkAAJkIAhQAExFBY7sDwSIAESGAACFJAB6EQ2gQRIgAR6QYAC0gvqLJMESKBXBFhuggQoIAnCpCsSIAESGCYCFJBh6m22lQRIgAQSJEABSRDmMLhiG0mABEggIEABCUhwTwIkQAIkEIsABSQWLhqTAAmQQK8I9F+5FJD+6xPWiARIgAQyQYACkoluYiVJgARIoP8IUED6r09Yo3QI0CsJkEDCBCggCQOlOxIgARIYFgIUkGHpabaTBEiABBIm4CwgCZdLdyRAAiRAAhknQAHJeAey+iRAAiTQKwIUkF6RZ7kk4EyAhiTQnwQoIP3ZL6wVCZAACfQ9AQpI33cRK0gCJEAC/UlgGASkP8mzViRAAiSQcQIUkIx3IKtPAiRAAr0iQAHpFXmWSwLDQGBQ2lgobcHo6vFBaU5S7aCAJEWSfkiABAaXgO9PIJd7DMXyYxgdKw9uQ+O1jAISjxetSYAEhpHA7LYJQE3qpo8j501QSDQJvXk6cOtbAqwYCZBA3xCo+VtCdaGQaBgUEA2BGwmQAAlYCewbhYRNh1pIKCDhPwXGSYAESGAvgZa75lFI2GQohYQCEv4TYJwESIAEogi0HoWEzxgqIaGAhLuecRIgARKwEWg/CgmfORRCkg0BKZS+hEL5EUt4T7j35uMrxo+xnGfzm3z+6NjJ8/ULR/LlP0q0rsXSg9rfPTrcBsOwWP4cimM36PgVyJdKWL7y4HDxicZtzorlVbD3qWZfusnmqmV+cexsJ//F8lUtz08isVC62VqHYvlbC4oqltZaz3NiZ/2f0XwjbT6xoG77J+TH34Fi+VORIV++cv/TMn1sH4WEmzfQQpINAQHeBcFpkQHqLeFem4/vxIGR59n8ppN/xHz9whHPPy7RukLO0v426PABiGzWRX0U8K7W8ZvgySRGlr6OQqmCYulaLDvxEJ2/eJtSmyGWPjX5wOVYfmohdsV21p6GqLK1DKiPa985HZLdzBcX4DJr+Ur9YkHBPo6ynmfYpB7UCQvqtiDBf7tO+nRkEOi/O20xSJvbKCTc4oEUkqwISLgjGE+SgMgYINfjgMO/p8XkQgCCtF9HrDwMkPVweYl4yOUudTFtsvnpEy9B4Z+b0loeyNEorF7TMqubRF9thOi623wodZfNhPl9SCDeKCTcgHGkfx9JuLxU4xSQVPFmyLlIHiK3ahF5CCvGD0y15kuXvg+Cpc5leHIJML7E2X7eULbORyMj3sbI7E4yBefbT1MvYWbHg3Y7WvQlgfijkHAzBkJIvHCLGCcBiJwJ37+3sw9sR36CDzpaBmbHoFg7Nzhw3r8h9+tRyGsO9lpAVo442LmZmOkrpafP7Naa8/bddjNa9CWBzkch4eZkWkgoIOGuZLxBQORsFNTfNw4Sfs+PnwTBSfG9ysWxz3l5wojH/dbzRI5A4aAzA7uu96qm153E/r/lw3GE1HWN6CAtAt2NQsK1yqSQ2P/Iw01kfHgICN6PfFmvjyTcZM/f1JFHhXd3tJgurmsMSU5jiX36SqnnMFOZ6ogFT+ofAsmMQsLtyZSQUEDCXcd4MwHB5c0JXR7V11bk/R15Ef2NfsTbHPvc6crDgF5rsJ1o1ixGVx1kM7Pm16evYH/st8Id0BXTgVvWCSQ3CgmTyISQJC8gYQT9EH9x4nlMT0rsAP/PrNVX+GZsv6YuM1P6Q83qvbWBwr0dlWnK9f3ztNOHdHDbBBtRWP0rbsYOVr5/gbY6TIcON09PY43HXUyv6XWQO+0FyqHwlpxtt7NYuE5fiXKoU0RZCrMd/x2YvwWnULkkogbMCggkPwoJPJt9XwvJ4AuI6QKGBoGZqQf0h85Z+ovvx/WH6p5GouVd5ZJbGxBcZCnNln0MCjUjgja75vya53iprGxoPrGTI4fpK6inUJ36r06885w+JZDOKCTc2L4UEgpIuIuGJT5d+SxE/Y1bc1UyI5BjV58AyFp0+xLvD2K7mJv4tj7nWR2iN5FzceSph0YbReS6Tl/5rpcXR5TVOoupvSKQ7igk3Kq+EhIKSLhrhiqubnBqrsgKJzubUc6zX7qr8Lc2Nzr/3R0tpiu4TBkdiIO9+JcL60rVN+Wvh0j0/5RSPnbt/se6Pd8Gi0D6o5Awr74Qkug/9nB1GR8sAtNTL0Cp7dZGiTrOauNmYJ++2uVfrafXnrG662QxHbXbrX7rBl1MYynYr74SeRjmLvl6WXwjgWwToICE+m/ooiI/cGhz93elj5bPh8hbIstS+AZenHpZi5rD/Sde/MX06rbnoLAtsg4mU3AWCqtbP6vM5LcLZvoKWNMuez6djy6ZRzFwkZy3ZRHbNIGaP67XNNdgdmpyEcttKsprOuLBcBFQ6hBrgxV+ZrWxGXjKfu+H8u+ou9kFPb2jbHdn68V0dX7dPs6b+Fvt5jIC8dbZ7fazqKl1ENv0FV7DG959+53Jw0EgMLp6HJAy0n/1hXAEzaSABCSGcS9YAdtL4DJKae+lOGZGHue0N6jnvIpc7mv1mBmFQByeD6XiL6bvrN2tp8hs4qRNsLFelzhv5j4Su/3X0Lg73m45dBYZb3D6o4++Eo6gtyggAYlh2+fHzgTkRNheCk/bTKLz5WKIRP+dKdyL5yd2zvtRvh6FzB+1jphndsV9zLtZe1DyT60dNqWejqNPWdaUEnVQn75S9ivMxL8ryg3zMkog3dFHXwpH0FPR/9iBFfeDRSB/6nJ43pecGiX4jpNdayMBxP4o9v1vqqvueEAPA16G7bUk94c2kwX5Lo82MYJ3wIHrF5zbLqGmp9PMOe3y6+nqJUxPuYhX3ZpvGSKQzuijr4Uj6B0KSEAi23v32hdKF8Bb8q/6BPv0lVJPY7ryXW3b2VYon6ZPLOoQsakf6zIeazbYvhu+w4MGRTYBMe9MF70GofRaRHOBC488uN9UKFi30MF+KY3LiGv7pXZ+KBhFsaxSCYXyTOcVG7Izkx99TPTD4rhrL3quhrTrFwLqrfpD41OxQqH0eRRLD6JYfhEiW3VL3qqDfRN1nd0oykLZL92FMvdnqAVefM8+jQUcg4Jv//AOO69PlamvhpPaxNdgeSnfJm9fsuv0lfPd8PtcM5YBAsmNPjIlHEHPUEACElnZi7xTV/XTsYLIR2B+3hZYBteXUlsxPeWwmN3GofnVQRGHaSBpfX/G3IS5e/z7bbyHk+Mvpqu6aIV9tI7nxL6Y7jR9hWfRaE/rcpiaTQLB6KO72mdSOIImU0ACEtzvI2Dul9jz+sX7EjqIHXqInl6C7R6Sb2O68r223pWy3xMicgZGS7/a1kerjJmpR6Ew1yqrKc1T9mkscZ6+anLNgwEg0N3oI9PCEfQeBSQgwX2DgFJfhyen4yfbdzQSOn2XS6xnNtYF2pv5u2+HefRHe4tGjoe4o5AaBHc3To56l1UYHT++rcXoqjfrxX771VfOd8G3LYkZ/Uag89HHQAhH0B0UkIAE9y/qb+WXoVo5D/V1gi6AFMur9Af0O6I9qN3Y5d8JRFjNPjkH8+iPCJN6loheaxmP95h3H2btpX565Jun2k9jyZILdP2i/4fMaM7cBR9ZCDMzRyD+6GOghCPor+g//sCK+8ElYH4ZT+Fq1Ha9HdXJL+uGLlzQ1omxNqU2We0VHqo/usRu6LaYnq9tsLoKG8xMmvtb7E/ohWr/A1gud6y7XDYcrhfj/U8g3uhjIIUj6CQKSEBimPYKX4GPK7EHa/WI4zgtHH+O2Sd/jiRey048RH8r/12rK1X/RT6rGcT7qjZ6VYfoTbwO1mzU7dFOda7I25AfXziaakxf/Za2iNj0KCt4REuEVcdZCo/qUWPyAeqJjus0DCe6jT4yIRzddhcFpFuCmTxfvU2vLTyKucn97r9IoDFvOtyIx2EWT68i5z1gsWlkm+k0hXsaBxHvgtNjL6YryxRaUJzUNgbR+b03slELZfT/j9KjrOq2V+bPSTKiMKuF//R0QsX0YZK1HRxf9tHHUAhH0KHR/wCBFff9Q0DhXgQ/R7pz9zLU/F/X30LP0IKwWe9vd6qoyMnIyTMolq51so9jJHCZvroHRhjg+PIdHm1iXHliv+vd2AXBrE0oVQkO2++997XIW9cirTlJCR9d0kwk+0ftRx9DJRxBR1JAAhJZ3JtnO81OPaO/hT6ip6Ju0fsPAP5KLST/6dYcuR6Fsb9ws3WwMr86KDJmtRRcijh3Uee8CavPhsEHgZiL6S4f8oLj9DTWSY0i9Ht9+gqnQUfbbuZu95zc3zafGdkj0Hr0MZTCEXSeF0Qyv1fYk/k2JNGA6al/w57XTgGU228EiPcJFEp/kkTRWCKbE/HTqRPBkchHXDXVyq/U9ChBr1W0ygunhaexvJEN1ukr0dNucUZZ4bIY708CzaOPoRaOoIMWX0DMg/zyLRYlgxq12ouMtEpuShO81nQ8zAfmHg6/9l5AveyEQWQL8mX97d3Juo3RyhEo78I2mYuXLIi3mF5foxCHO+49zROytyH2O+x9pYVprzV32Sewb/RB4Qj1ZjoCUiytRX7sQyiW/lR/u70VhfIjOv59FMsK3pI5iP8AEKqFLeryw0e+/K/NzVDlzzz+Eyjf/cPUw9/paZqFVxu5Qssfsk5/vB7pap6aneC02IvpLh/2glEUxk+F2/TVHGYq/5JaG+l48Ql43jhqtTV6/XFNL38BcPEbHl2iF53dYa6SL8DzbgbkGohcCPNPDTkB+14rdDT4Nqejlk2wzGIBiHodfDUTqG77JpT6THNixJH4d2DFuO3xI60deHJR64wepAoui1Vq44owh0uF1To4TV8pM/qoxaoDjfubQLWyBbPbXNfi+rstCdYuHQEBoi9dFPH0N7nlTu148ym/BIgOiH554AikFaFq5ZN6KstxPUTeCd93F5ygvGPGV2ihOjM47Pm+/pj34w9wrkd9rcLhCb0KG7XPdTpYNtX4eV6LVS+zWTYJJEEgLQFx+Da35DecGnDwyK852f3i9eec7IbRqIZL9Qf8G05NF7lCTzme7mQbGL3J3wTRXwqC417vBUeiuHx9rGoo34waok8x01giNqF8FuZChmhPzCWBgSCQkoCoH1rpiHeu1cYYeLmTzS4yKPwIr2z/n0ibYc6crfw3lMS450N9BYXVRzgjE7nIgumLAgAABsdJREFUamvumgb+WNt1F5Taon3YNyXxLgqobnsMCnN2xxYLhdssFswmgYEhkI6AKPmOA6FznH6wB8r+4QR816G85Eyy6Glm8iY9Cnncqeoiy4HcLU62xdJZ2m6FDpbN36IXIK/vOlQr1+l2fN1SGGDW3eI95r2m/bo9YBERr5r8Q0Qus0hgoAikIyBSe8pKyUwzjMhU28dlLx/X0xDl+yGy0sHXM1YbGvhQey7SH5KOU1nYAPPztzZuSjbZTPQazI9RnXITL7szQJTbt/wcNiPOy3P8oan2Ph/D3MRs+2zmkMBgEUhHQBqPiHAZhRSR8x9HceyzGC3/NlaMH4586QwUSzdiifp3jfo8HezbntpWuxEtMPPEjxBrKgs34qjxpW3JGZEHzm+bH2SohKd1pnfoEYjDPS7KTK3FWExvrF04PKE3aNh+e1W/+mq/xJQOzXqMuTw+9VBymQGIbmSydX0ETW0u8X8/mn6quekISKPKX2zsbO9yNOBdiRy+pb8dvwJPHgbkYxAcC5eXUrdgbtsPXExpownMTP6l5uw2GhDJ4yD/Bn1W623E36T7aUnrzHCqf1v4qPv49t2A3A7by4xyi8s32Mya8jsXu52Ab3/oY1NhXR6YabrUgxS6rGXj9LTqCfnNRgF87wWB9ASk6plLGX+acqN2ouZdn3IZg+ZexZrKAj6sF9TbTSPaH16o1BMwI9KkKe6p3ero0v1mSuOw0zUMpR7U7XzFuGAggWEhkJ6AYGIPFC5PF6T/15xzjke4bm2msqCursdtb2Iuz/XMgnquyTRfKqH55lC0fEnX6wot3epR538A6qnWmeFUWYs4i+mNNYwOHnO/iNNX4eYxTgI9JJCigOhWVSf1kF45TmVp+zibUlsx/YLbh2Acv8NiW536fIyprHchX/5IExpPNjUdtzxQu7GzdnfLrGQS3a54yqkPxSpOqbti2QOvorrD7fdNwBcJDA6BdAXEcJp+/aP6g8p1usGcER0U9uhvnlehWvk94If/F23M3AgCe6ey4PYQSk9dh2PHR+v+jlh5mB5dmruy64dt3xQegnnkfFuDLjPEMz93q9ceLH7qD3mMsZjeWMuw+w2KVUqLpFmXCRK4J4FWBAYvLX0Bgf7HqlY2aRH5ZPf41H0QlDBdubF7X/RQvyoLuMaNhByKnLq5brv04N/X/bC0Ho96Uyn/oNLzE6/qLxP3RVWhnmcW0wvHXlCPu7yZJ/SaNQ0XW2NTS7mdpgwGEuhDAosgIHtbXa18BrVdv6y/uV6hxWT73lT7TuFngP857Nq9QgvHekxPPmk/iRbOBKqTf6X7w/GqLJyD/Ni58Dz7pZ1Kj2wW4weVfMd7QgTx7kyH4zSWuXt9bnLCmTcNSWCACCyegBhos0/+HNXJL+jpp5Ngfo7Vx3sBdYMWlS/r/X16/w34So8u1Id1/Az4u4/X9kdheupjeOGJaSzma3rqGi1WEhmqk+9JtEqmncHP1bbbVyc3JlqmBq/7Y3VkO8N1mZl6QNuu0sHG5lDUH1KYWG1bO5qZethal0b917Z20Ca1OnWvk9/qpJnWU228dJY8U9Hre5PRfBttWgyb6yMb0eu6VifzkfVjZqoEFldAwk0xc+Mzk3diunKtFonL9H693v8OZipX6fgXdfyRvVMs4bMYJwESIAES6BMCvROQPgHAapAACZAACVgItMmmgLQBw2QSIAESIIFoAhSQaD7MJQESIAESaEOAAtIGDJNJIDkC9EQCg0mAAjKY/cpWkQAJkEDqBCggqSNmASRAAiQwmASyICCDSZ6tIgESIIGME6CAZLwDWX0SIAES6BUBCkivyLNcEsgCAdaRBCIIUEAi4DCLBEiABEigPQEKSHs2zCEBEiABEoggQAGJgNN9Fj2QAAmQwOASoIAMbt+yZSRAAiSQKgEKSKp46ZwESKBXBFhu+gQoIOkzZgkkQAIkMJAEKCAD2a1sFAmQAAmkT4ACkj7jbJbAWpMACZCAhQAFxAKI2SRAAiRAAq0JUEBac2EqCZAACfSKQGbKpYBkpqtYURIgARLoLwIUkP7qD9aGBEiABDJDgAKSma5iRV0J0I4ESGBxCFBAFoczSyEBEiCBgSNAARm4LmWDSIAESGBxCCwUkMUpl6WQAAmQAAlknAAFJOMdyOqTAAmQQK8IUEB6RZ7lksBCAkwhgUwRoIBkqrtYWRIgARLoHwIUkP7pC9aEBEiABDJFYKAEJFPkWVkSIAESyDgBCkjGO5DVJwESIIFeEaCA9Io8yyWBgSLAxgwjAQrIMPY620wCJEACCRCggCQAkS5IgARIYBgJ/D8AAAD//7W45J0AAAAGSURBVAMAGd8qaUajFKIAAAAASUVORK5CYII="/>
+<nav class="hidden md:flex gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md transition-all duration-200" href="#">Destinos</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Paquetes</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Ofertas</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Contacto</a>
+</nav>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">
+                Reservar Ahora
+            </button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 hero-gradient z-10"></div>
+<img alt="Mountain Expedition" class="w-full h-full object-cover" data-alt="A majestic mountain range at sunrise, with jagged peaks piercing through a soft blanket of morning mist. The lighting is ethereal and high-key, emphasizing a clean and professional travel aesthetic. The color palette is dominated by deep navy blue shadows and pristine white snow, creating a sense of trust and tranquility. The wide-angle perspective highlights the scale and effortless exploration theme of JTRAVEL." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY9ZTv3J2ECMwbIvJZbIch3jcZ2wZdo665uYBokTcBa0rbPcODmXcmP18pyeCtKBj3yQsAHkDsWVigLMf9PzdNfTYKdXq_s_uQj1uP1o1r-yOMwc_Lh-osrYmnIKHGARF8tepc9xP7N8J28ez1VTcycBeseKRvdtSVjnHsCiPQ8uxgk0x_dm60NeFqY3tM1bm-8oF6vwQVtZTiO4neRh7PuCE66lnG9f4wIX6mXKa8mFJdaILf2-V9Y9g8YfILSlad2abAySEAIoFe"/>
+</div>
+<div class="relative z-20 w-full max-w-container-max px-margin-desktop flex flex-col items-center">
+<div class="text-center mb-12 animate-fade-in">
+<h1 class="text-white font-headline-xl text-headline-xl mb-4">Descubre el mundo con precisión</h1>
+<p class="text-white/90 font-body-lg text-body-lg max-w-2xl mx-auto">Experiencias de viaje curadas para el explorador sofisticado que busca claridad y excelencia.</p>
+</div>
+<!-- Main Search Bar (Buscador Principal) -->
+<div class="w-full max-w-5xl glass-effect p-8 rounded-xl shadow-[0_40px_40px_-15px_rgba(0,31,63,0.08)] flex flex-col md:flex-row items-end gap-4 border border-outline-variant/30">
+<div class="flex-1 w-full space-y-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider block ml-1">Origen</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">flight_takeoff</span>
+<select class="w-full h-14 pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary-container focus:ring-1 focus:ring-primary-container appearance-none transition-all cursor-pointer">
+<option>Madrid, ES</option>
+<option>Barcelona, ES</option>
+<option>Buenos Aires, AR</option>
+<option>Ciudad de México, MX</option>
+</select>
+</div>
+</div>
+<div class="flex-1 w-full space-y-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider block ml-1">Destino</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">flight_land</span>
+<select class="w-full h-14 pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary-container focus:ring-1 focus:ring-primary-container appearance-none transition-all cursor-pointer">
+<option>Tokio, JP</option>
+<option>París, FR</option>
+<option>Nueva York, US</option>
+<option>Roma, IT</option>
+</select>
+</div>
+</div>
+<div class="flex-1 w-full space-y-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider block ml-1">Fecha de Viaje</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">calendar_month</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all cursor-pointer" type="date"/>
+</div>
+</div>
+<div class="md:w-auto w-full">
+<button class="w-full md:w-auto h-14 px-10 bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">search</span>
+                            Buscar Pasajes
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Destinations (Asymmetric Bento Grid) -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto bg-background">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="text-primary font-headline-lg text-headline-lg mb-2">Destinos Destacados</h2>
+<p class="text-secondary font-body-md text-body-md">Selección exclusiva para la temporada actual.</p>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-2 hover:translate-x-1 transition-transform">
+                    Ver todos <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 auto-rows-[280px]">
+<!-- Large Card -->
+<div class="md:col-span-8 md:row-span-2 group relative overflow-hidden rounded-xl shadow-[0_4px_20px_rgba(0,31,63,0.04)] transition-all hover:shadow-[0_12px_40px_rgba(0,31,63,0.08)]">
+<img alt="Amalfi Coast" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Stunning view of the Amalfi Coast in Italy, featuring colorful cliffside villages overlooking the deep blue Mediterranean sea. The scene is bathed in warm, golden afternoon sunlight, creating high-contrast shadows and highlights. The aesthetic is clean and luxurious, maintaining the JTRAVEL brand palette of navy blue waters and bright white buildings. Professional photography style with a sense of peace and luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpiJbLBIsFVB4wmwx1_wgIwliwemwdh6PqVm6Xw3qH01wWQ_U2_yMn3CpE2V8e9B4XgD-OTkJzXAV5cIq5qG7I8QNkmZrwAlMXsPn0X7-EQgxUFGWOEsC4B3WVon8lyg4_7cza9DSHUvn7k7VRyYOY37mcJ5JULrXDI5a5KLGFG6iyEV4GrfRMko3L4mxxoqNnetKwg48Pm5VykuB3_AtTXjVpiqBrjFzED4hTwnTTn6smeXJmP5Uw-AN4xY7-BukHUr7NBrfbppcA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<span class="bg-primary-container/20 backdrop-blur-md px-3 py-1 rounded-full text-label-sm font-label-sm border border-white/20 mb-4 inline-block uppercase tracking-widest">Europa del Sur</span>
+<h3 class="text-headline-lg font-headline-lg mb-2">Costa Amalfitana, Italia</h3>
+<p class="text-white/80 font-body-md text-body-md max-w-md">Villas pintorescas y aguas turquesas en un entorno de lujo atemporal.</p>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl shadow-[0_4px_20px_rgba(0,31,63,0.04)] hover:shadow-[0_12px_40px_rgba(0,31,63,0.08)] transition-all">
+<img alt="Kyoto Temple" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene traditional Japanese zen temple in Kyoto, surrounded by vibrant autumn maple leaves in shades of red and orange. The architecture is minimalist and elegant, constructed from dark wood. Soft, diffused lighting creates a calm and meditative atmosphere, reflecting the effortless exploration and trust themes of the JTRAVEL agency. High-resolution professional travel photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOL5rM609np8Bz3UHGp9A_JqET9JOJSZa_LMdBEMuXEWD2pkCL2LJJjWp4GdXuBPJtbxGA2BUjWLkvJ45qBLWUvpCzJqr3E8uqgfSUZNE65pF0PIg4NnHtsmt3n_ESjM2y6Csd3bZmDPyrBS6JVjnSOr9fDxnxO1pgCFhs4H5QZNIl8VdFIRRtjsqQj6MBpfxZHI6P9Hn0cr638Ih_mjWbQdfSewp26_FFa7Kl5BuPLtto-ZiIyU1eEtWBszsHg1SXUx5QwwrwG4xg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 p-6 text-white">
+<h4 class="text-headline-md font-headline-md">Kioto, Japón</h4>
+<div class="flex items-center gap-4 mt-2">
+<span class="text-label-sm font-label-sm text-white/70">7 Días</span>
+<span class="text-label-sm font-label-sm text-primary-fixed">Desde $1,250</span>
+</div>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl shadow-[0_4px_20px_rgba(0,31,63,0.04)] hover:shadow-[0_12px_40px_rgba(0,31,63,0.08)] transition-all">
+<img alt="Maldives Resort" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end luxury resort in the Maldives with overwater bungalows suspended above crystal clear turquoise water. The lighting is bright and summery, with the midday sun creating mesmerizing patterns on the sandy sea floor. The color palette emphasizes deep navy blue and bright tropical whites. The overall feel is one of sophisticated, effortless exploration and elite service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpDav8sZ-9efMN-RiGNHWKp21vGOS7E3_C7u1bczcW9V8nR_DrebIrar2QtIhL6AFt3CrVp6Hjj4z4qDgOFX27nWBOqMKDoN9n-57E7cYceeqvgH4Oc4mD5uVZlosadHlNIy8REPuWown60dGhMFeBDkgYDVlUvgCAg-Z2B2R-VYnY-CGKCU-Du76zG50BNOyyH_5jH9N5aDbW9nXlbq6Oqx8EPoNJEwzMImfWZ4J8ocw285gIvmPu1LsOn63TOCTzsies7t9T3Q8t"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 p-6 text-white">
+<h4 class="text-headline-md font-headline-md">Islas Maldivas</h4>
+<div class="flex items-center gap-4 mt-2">
+<span class="text-label-sm font-label-sm text-white/70">5 Días</span>
+<span class="text-label-sm font-label-sm text-primary-fixed">Desde $2,100</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Promotional Banner -->
+<section class="mb-32 px-margin-desktop max-w-container-max mx-auto">
+<div class="bg-primary-container rounded-xl overflow-hidden flex flex-col md:flex-row items-center">
+<div class="p-12 md:p-16 flex-1 space-y-6">
+<span class="text-on-primary-container/80 font-label-sm text-label-sm tracking-[0.2em] uppercase">Oferta de Lanzamiento</span>
+<h2 class="text-white font-headline-lg text-headline-lg leading-tight">Explora el Ártico con un 20% de descuento en tu primera reserva.</h2>
+<p class="text-white/70 font-body-md text-body-md max-w-md">Utiliza el código EXPLORA24 al finalizar tu compra. Válido para paquetes seleccionados de expedición invernal.</p>
+<button class="bg-white text-primary-container px-8 py-3 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+                        Saber Más
+                    </button>
+</div>
+<div class="flex-1 w-full h-[400px]">
+<img alt="Iceland Expedition" class="w-full h-full object-cover" data-alt="A minimalist and crisp landscape of a modern Nordic cabin nestled in a snowy Icelandic landscape under the Aurora Borealis. The lighting is soft and moody, with cold blue tones and vibrant green light from the northern lights. The composition is clean and editorial, reflecting the modern corporate minimalist style of the JTRAVEL brand. High-end, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkmhWu1z8gm5OaMW5xnExf5l1dGSqBp_3ZOPut9pMOTUa0d1LEoId1kHzCAGl7cqpgXOK8_Y4tYTeJ6b3Mm4rR1Ox40xR0gvcy8E_ZCQ5o6JU2SmJkjbHdu-pU58wRXtngmr9gwZ52HOKmNDKHYVijgDLaF4IWiVadr528_5_ShljQLJNenpeydsvEW5rNK48Dx-4C2rwg_wi_kbUWAVoQ0i27K04_Ra7vjUBkMoz7DqEK1s5NxaY1nzdXbEKc1CrQ-URQ3XcDOZ8S"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container">
+<div class="w-full px-margin-desktop py-16 flex flex-col md:flex-row justify-between items-start max-w-container-max mx-auto gap-12">
+<div class="max-w-sm space-y-6">
+<img alt="Logo de JTRAVEL" class="h-8 w-auto" src="data:image/png;base64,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"/>
+<p class="text-on-surface-variant font-body-md text-body-md">
+                    Transformamos la manera de explorar el mundo a través de la precisión y el diseño de experiencias exclusivas.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary-container hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary-container hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12 md:gap-24">
+<div class="space-y-4">
+<h5 class="text-primary font-label-md text-label-md uppercase tracking-wider">Agencia</h5>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Sobre Nosotros</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Carreras</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Prensa</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="text-primary font-label-md text-label-md uppercase tracking-wider">Legal</h5>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Términos</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Privacidad</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Cookies</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="text-primary font-label-md text-label-md uppercase tracking-wider">Soporte</h5>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Contacto</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Ayuda</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-on-surface-variant font-label-sm text-label-sm">© 2024 JTRAVEL Agencia de Viajes. Exploración sin esfuerzo.</span>
+<div class="flex gap-6">
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">language</span> Español (ES)
+                </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">payments</span> USD ($)
+                </span>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth reveal on scroll interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+                observer.observe(section);
+            });
+        });
+
+        // Hover effect for select containers
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('focus', () => {
+                select.parentElement.classList.add('scale-[1.01]');
+            });
+            select.addEventListener('blur', () => {
+                select.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

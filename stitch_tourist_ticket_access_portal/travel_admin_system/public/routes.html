@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TravelAdmin - Rutas y Viajes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004493",
+                        "on-primary-fixed": "#001a41",
+                        "outline": "#727785",
+                        "secondary-fixed-dim": "#a9c8fe",
+                        "primary": "#005bbf",
+                        "on-secondary-fixed-variant": "#274775",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#006d2c",
+                        "surface-tint": "#005bc0",
+                        "surface-container-highest": "#dfe3e8",
+                        "inverse-primary": "#adc7ff",
+                        "on-background": "#181c20",
+                        "secondary": "#405f8f",
+                        "secondary-container": "#a9c8fe",
+                        "on-tertiary-fixed": "#002108",
+                        "on-secondary-container": "#345382",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f1f4fa",
+                        "on-tertiary-fixed-variant": "#005320",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "on-secondary-fixed": "#001b3c",
+                        "surface-container": "#ebeef4",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#008939",
+                        "outline-variant": "#c1c6d6",
+                        "primary-fixed-dim": "#adc7ff",
+                        "primary-container": "#1a73e8",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d7dae0",
+                        "background": "#f7f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#181c20",
+                        "tertiary-fixed": "#89fa9b",
+                        "on-tertiary-container": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "secondary-fixed": "#d6e3ff",
+                        "primary-fixed": "#d8e2ff",
+                        "inverse-on-surface": "#eef1f7",
+                        "on-surface-variant": "#414754",
+                        "inverse-surface": "#2d3135",
+                        "surface-container-high": "#e5e8ee",
+                        "surface": "#f7f9ff",
+                        "surface-variant": "#dfe3e8",
+                        "tertiary-fixed-dim": "#6ddd81"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-inverse-surface dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline flex flex-col py-xl z-50">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" data-icon="travel">travel</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-inverse-on-surface dark:text-primary leading-tight">TravelAdmin</h1>
+<p class="font-label-md text-label-md text-surface-variant">Agencia de Viajes</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-md space-y-base overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200 rounded-lg" href="javascript:void(0)">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md" onclick="window.location.href='/dashboard.html'">Inicio</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200 rounded-lg" href="javascript:void(0)">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-label-md text-label-md" onclick="window.location.href='/pos.html'">Punto de Venta</span>
+</a>
+<!-- Active Tab: Rutas y Viajes -->
+<a class="flex items-center gap-md px-lg py-sm bg-primary-container text-on-primary-container rounded-lg shadow-sm" href="javascript:void(0)">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-label-md text-label-md" onclick="window.location.href='/routes.html'">Rutas y Viajes</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200 rounded-lg" href="javascript:void(0)">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reportes</span>
+</a>
+</nav>
+<div class="mt-auto px-md pt-xl space-y-base border-t border-outline-variant/20">
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200 rounded-lg" href="javascript:void(0)">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-surface-variant hover:text-inverse-on-surface hover:bg-surface-variant/10 transition-colors duration-200 rounded-lg" href="javascript:void(0)">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md" onclick="localStorage.removeItem('adminToken'); window.location.href='/login.html'">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] h-16 bg-surface dark:bg-surface-dim flex justify-between items-center px-gutter border-b border-outline-variant dark:border-outline z-40">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Gestión de Rutas y Viajes</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<button class="p-base rounded-full hover:bg-surface-container-high transition-colors duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-base rounded-full hover:bg-surface-container-high transition-colors duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-sm cursor-pointer group">
+<img alt="Avatar del Administrador" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional studio portrait of a middle-aged male administrator with a warm, confident expression. He is wearing a minimalist navy blue blazer against a clean, soft-lit gray background. The lighting is sophisticated and professional, following a modern corporate aesthetic with high-key illumination and sharp focus on facial features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo7kFbhshfv10mgDFq0kWvLBaYHuew4GLZLHUfnnnzuNmNGHEcxTN4DZLXYnLbOJ3RbKhc8mCepU3TLXzSfPH9WxZnnsACUPVUEQunINVLHYjjuAgK_GJEpQlVODsNhXycUWUjPLef2o8-Vv8cLImbVDRQIg8XagXImiVWITwrwkJKAakQNrOIMiJK4LKhpcpiK_jkfvdLn-krK35WyVt_LsSag_4-mvv4HcZwZi9xmUHEjfU5trMS04yZgXBBD7kYicUnYcOIWGg2"/>
+<div class="hidden xl:block">
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Admin Usuario</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Super Administrador</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<section class="mt-16 p-gutter flex-1 overflow-y-auto">
+<!-- Page Actions -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xs">Bienvenido de nuevo. Aquí puedes gestionar los itinerarios activos.</p>
+<div class="flex gap-sm">
+<span class="px-sm py-base bg-surface-container-high rounded-lg font-label-md text-label-md flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 24 Rutas Activas
+                        </span>
+<span class="px-sm py-base bg-surface-container-high rounded-lg font-label-md text-label-md flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 12 Pendientes
+                        </span>
+</div>
+</div>
+<button class="bg-primary-container hover:bg-primary-container/90 text-on-primary-container px-xl py-md rounded-lg font-headline-sm text-label-md flex items-center gap-sm shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Nuevo Viaje
+                </button>
+</div>
+<!-- Modern Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] overflow-hidden">
+<!-- Table Header/Filter Area -->
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between bg-surface-bright">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" placeholder="Buscar por ciudad o vehículo..." type="text"/>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline-variant rounded-lg flex items-center gap-xs hover:bg-surface-container transition-colors text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                            Filtrar
+                        </button>
+<button class="px-md py-sm border border-outline-variant rounded-lg flex items-center gap-xs hover:bg-surface-container transition-colors text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="file_download">file_download</span>
+                            Exportar
+                        </button>
+</div>
+</div>
+<!-- Actual Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50">
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Fecha</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Origen</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Destino</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Vehículo</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Precio</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Acciones</th>
+</tr>
+</thead>
+<tbody id="routes_list" class="divide-y divide-outline-variant"></tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-lg py-md border-t border-outline-variant flex items-center justify-between bg-surface-container-low/30">
+<p class="font-label-md text-on-surface-variant">Mostrando 1 a 4 de 24 viajes</p>
+<div class="flex gap-xs">
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-label-md flex items-center justify-center shadow-sm">1</button>
+<button class="w-8 h-8 rounded border border-outline-variant font-label-md flex items-center justify-center hover:bg-surface-container transition-colors">2</button>
+<button class="w-8 h-8 rounded border border-outline-variant font-label-md flex items-center justify-center hover:bg-surface-container transition-colors">3</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Snapshot / Footer Widget -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="p-lg bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">Ingresos Estimados</p>
+<p class="font-headline-sm text-on-surface">€ 14,200.00</p>
+</div>
+</div>
+<div class="p-lg bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">Pasajeros Hoy</p>
+<p class="font-headline-sm text-on-surface">428</p>
+</div>
+</div>
+<div class="p-lg bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface-variant">Tasa de Ocupación</p>
+<p class="font-headline-sm text-on-surface">92.4%</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Simple micro-interactions for the demo
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('absolute', 'bg-white/20', 'rounded-full', 'animate-ping');
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 500);
+            });
+        });
+    </script>
+
+<script>
+    const token = localStorage.getItem('adminToken');
+    if (!token) window.location.href = '/login.html';
+
+    async function loadRoutes(query = '') {
+        try {
+            const res = await fetch('/api/rutas_viajes?q=' + query, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await res.json();
+            const tbody = document.getElementById('routes_list');
+            tbody.innerHTML = '';
+            data.forEach(trip => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-surface-container-low transition-colors">
+                        <td class="px-md py-sm">
+                            <p class="font-label-md text-on-surface font-bold">${trip.origen} &rarr; ${trip.destino}</p>
+                            <p class="text-[11px] text-on-surface-variant">${trip.vehiculo}</p>
+                        </td>
+                        <td class="px-md py-sm">${trip.fecha} ${trip.hora_salida}</td>
+                        <td class="px-md py-sm">S/. ${trip.precio}</td>
+                        <td class="px-md py-sm text-right">
+                            <button onclick="deleteTrip(${trip.id})" class="text-error hover:bg-error/10 p-xs rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        } catch(e) { console.error(e); }
+    }
+    loadRoutes();
+    
+    const searchInput = document.querySelector('input[placeholder="Buscar ruta o viaje..."]');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => loadRoutes(e.target.value));
+    }
+
+    async function deleteTrip(id) {
+        if (!confirm('Eliminar viaje?')) return;
+        await fetch('/api/rutas_viajes/' + id, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } });
+        loadRoutes();
+    }
+
+    // Bind add button
+    const btnNew = document.querySelector('button.bg-primary-container');
+    if (btnNew) {
+        btnNew.onclick = async () => {
+            const origen = prompt('Origen');
+            const destino = prompt('Destino');
+            const fecha = prompt('Fecha (YYYY-MM-DD)');
+            const hora = prompt('Hora de Salida (HH:MM)');
+            const precio = prompt('Precio');
+            if (origen && destino && fecha && hora && precio) {
+                await fetch('/api/rutas_viajes', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ origen, destino, fecha, hora_salida: hora, precio })
+                });
+                loadRoutes();
+            }
+        };
+    }
+</script>
+</body></html>
